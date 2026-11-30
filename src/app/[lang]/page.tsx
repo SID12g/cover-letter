@@ -1,8 +1,12 @@
+import Image from "next/image";
 import CoverLetterGenerator from "@/components/CoverLetterGenerator";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { COVER_LETTER_FORM_ID } from "@/utils/cover-letter";
+
+// 내비게이션의 GitHub 아이콘이 여는 이 프로젝트의 소스 코드 저장소
+const REPOSITORY_URL = "https://github.com/sid12g/cover-letter";
 
 export default async function Home({
   params,
@@ -21,6 +25,23 @@ export default async function Home({
             {dict.heading}
           </h1>
           <nav className="flex shrink-0 items-center gap-5">
+            <a
+              href={REPOSITORY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={dict.github}
+              title={dict.github}
+              className="-m-1 block p-1 transition-opacity duration-150 hover:opacity-60"
+            >
+              {/* 지구본 아이콘과 같은 색, 다크 모드에서는 반전 */}
+              <Image
+                src="/icons/github.svg"
+                alt=""
+                width={16}
+                height={16}
+                className="size-4 dark:invert"
+              />
+            </a>
             <LanguageSwitcher lang={lang} />
             {/* 모바일·인앱 브라우저에서도 저장할 수 있도록 인쇄 대화상자 대신 서버에서 만든 PDF를 엶 (편집기 안의 폼을 제출) */}
             <button
