@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: #f7f7f7;
+  --color-primary: #161616;
+  --color-secondary: #555555;
+  --color-tertiary: #8b8b8b;
+  --color-line: rgb(22 22 22 / 0.1);
+  --color-elevated: #ffffff;
+
+  --color-invert-bg: #161616;
+  --color-invert-hover: #333333;
+  --color-invert-fg: #f7f7f7;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #111111;
+    --color-primary: #ededed;
+    --color-secondary: #a3a3a3;
+    --color-tertiary: #7a7a7a;
+    --color-line: rgb(237 237 237 / 0.1);
+    --color-elevated: #1c1c1c;
+
+    --color-invert-bg: #ededed;
+    --color-invert-hover: #cccccc;
+    --color-invert-fg: #111111;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-tertiary: var(--color-tertiary);
+  --color-line: var(--color-line);
+  --color-elevated: var(--color-elevated);
+
+  --color-invert-bg: var(--color-invert-bg);
+  --color-invert-hover: var(--color-invert-hover);
+  --color-invert-fg: var(--color-invert-fg);
+
+  --font-pretendard: var(--font-pretendard);
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-family:
+    var(--font-pretendard), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--color-invert-bg);
+  color: var(--color-invert-fg);
+}
+
+/* 페이지 하나가 A4 한 장에 그대로 맞도록 여백 없이 인쇄
+   (여백이 없으면 브라우저가 날짜·URL 같은 머리글/바닥글도 넣지 않음) */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html {
+    background: #ffffff;
+  }
+}
