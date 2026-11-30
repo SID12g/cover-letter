@@ -49,6 +49,21 @@ export async function printToPdf(
       });
     }
 
+    // 분석 요청을 막음: 외부 요청(Google Tag Manager 등)과, 같은 사이트에서 불러오는 Vercel Analytics·Speed Insights
+    // (서버의 인쇄가 방문으로 집계되지 않고, 분석 요청 때문에 networkidle0 대기가 길어지지 않도록)
+    const { origin } = new URL(url);
+    await page.setRequestInterception(true);
+    page.on("request", (request) => {
+      const target = new URL(request.url());
+      if (target.protocol !== "http:" && target.protocol !== "https:") {
+        return void request.continue();
+      }
+      const blocked =
+        target.origin !== origin ||
+        /^\/_vercel\/(insights|speed-insights)\//.test(target.pathname);
+      void (blocked ? request.abort() : request.continue());
+    });
+
     await page.setViewport({ width, height: 1400 });
     await beforeNavigate?.(page);
     await page.goto(url, { waitUntil: "networkidle0" });
